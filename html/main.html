@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to-do list</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body>
+    <header id="nav" style="height: 64px; border: 1px solid;">
+
+    </header>
+    <section id="main-container"> <!-- 메인 페이지 section -->
+        <div id="calendar-container"> <!-- 달력 container -->
+            <div id="current-date"> <!-- 달력 현재 날짜 container -->
+                <button id="current-date-left" class="current-date-btn">&lang;</button>
+                <div id="current-date-component">
+                    <span id="current-date-text"></span>
+                    <button id="calendar-open-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="bi bi-calendar"
+                            viewBox="0 0 16 16" fill="#49402e">
+                            <path
+                                d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z" />
+                        </svg>
+                    </button>
+                    <input type="date" id="current-date-input">
+                </div>
+                <button id="current-date-right" class="current-date-btn">&rang;</button>
+            </div>
+            <ul id="calendar-day-container"> <!-- 달력 요일 container -->
+                <li class="day-week">S</li>
+                <li class="day-week">M</li>
+                <li class="day-week">T</li>
+                <li class="day-week">W</li>
+                <li class="day-week">T</li>
+                <li class="day-week">F</li>
+                <li class="day-week">S</li>
+            </ul>
+            <ul id="calendar-component"> <!-- 달력 component -->
+                <li id="calendar-component-0" class="calendar-component-number">
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                </li>
+                <li id="calendar-component-1" class="calendar-component-number">
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                </li>
+                <li id="calendar-component-2" class="calendar-component-number">
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                </li>
+                <li id="calendar-component-3" class="calendar-component-number">
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                </li>
+                <li id="calendar-component-4" class="calendar-component-number">
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                </li>
+                <li id="calendar-component-5" class="calendar-component-number">
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                    <span class="calendar-num"></span>
+                </li>
+            </ul>
+        </div>
+        <div id="to-do-container"> <!-- to do 전체(todo, todo btn) container-->
+            <div id="to-do-component"> <!-- to do container -->
+                <div id="to-do-date-container"> <!-- to do 제목 및 날짜 container -->
+                    <span id="to-do-title">TO-DO LIST</span>
+                    <span id="to-do-date-text"></span>
+                </div>
+                <div id="to-do-main-container"> <!-- to do list container -->
+                    <div id="to-do-main-component"> <!-- to do list 입력 container -->
+                        <div class="to-do-list none">
+                            <input type="checkbox" name="to-do-check" class="to-do-check">
+                            <input type="text" name="to-do-text" class="to-do-text" placeholder=" 내용을 입력해주세요."
+                                autocomplete="off">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="to-do-move-btn" viewBox="0 0 16 16">
+                                <path
+                                    d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="to-do-btn-container"> <!-- to do 항목 관련 버튼 container -->
+                <div class="to-do-btn-component" id="to-do-plus"> <!-- to do 항목 관련 버튼 component -->
+                    <svg xmlns="http://www.w3.org/2000/svg" id="to-do-plus-btn" class="to-do-btn" viewBox="0 0 16 16">
+                        <path
+                            d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3z" />
+                    </svg>
+                    <span class="to-do-btn-text">TO-DO 추가</span>
+                </div>
+                <div class="to-do-btn-component" id="to-do-minus">
+                    <svg xmlns="http://www.w3.org/2000/svg" id="to-do-minus-btn" class="to-do-btn" viewBox="0 0 16 16">
+                        <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M4.5 7.5a.5.5 0 0 0 0 1h7a.5.5 0 0 0 0-1z" />
+                    </svg>
+                    <span class="to-do-btn-text">빈 TO-DO 제거</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <ul id="to-do-menu-list" class="none"> <!-- 항목 별 메뉴 -->
+        <li class="to-do-menu">삭 제 하 기</li>
+    </ul>
+</body>
+<script src="/js/main.js"></script>
+
+</html>

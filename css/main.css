@@ -1,0 +1,228 @@
+* {
+    box-sizing: border-box;
+    color: #49402e;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+#main-container, .calendar-component-number, #calendar-day-container, #to-do-date-container, .to-do-list, #to-do-component,
+#to-do-container, .to-do-btn-component, #to-do-menu-list {
+    display: flex;
+}
+
+#to-do-component, #to-do-date-container, #to-do-menu-list {
+    flex-direction: column;
+}
+
+#current-date-text, .day-week, .calendar-num {
+    font-weight: 600;
+}
+
+.day-week, .calendar-num {
+    width: calc(100%/7);
+}
+
+.day-week, .calendar-num, #current-date-component, #to-do-date-container, .to-do-menu {
+    text-align: center;
+}
+
+.current-date-btn, #calendar-open-btn {
+    background-color: transparent;
+}
+
+#calendar-container, #to-do-container {
+    width: 45rem;
+    height: 100%;
+}
+
+.current-date-btn, .calendar-num, #calendar-open-btn, .to-do-btn-component, .to-do-move-btn, .to-do-menu {
+    cursor: pointer;
+}
+
+#main-container, #to-do-date-container, .to-do-list, .to-do-btn-component {
+    vertical-align: baseline;
+}
+
+#to-do-date-container, #to-do-main-container {
+    padding: 1.1rem;
+}
+
+#calendar-container, #to-do-component, .to-do-menu {
+    border: 1px solid #6c6c6c;
+}
+
+.to-do-text, .current-date-btn, #calendar-open-btn {
+    border: 0;
+}
+
+#main-container, #to-do-container {
+    justify-content: space-around;
+}
+
+.to-do-menu, #to-do-move {
+    width: 8rem;
+}
+
+#current-date-component, body {
+    position: relative;
+}
+
+#current-date-input, #to-do-menu-list {
+    position: absolute;
+}
+
+#main-container {
+    margin-top: 1.5rem;
+    height: 600px;
+}
+
+#calendar-container {
+    padding: 2rem;
+    border-radius: 10%;
+}
+
+#current-date {
+    display: grid;
+    grid-template-columns: 10% 80% 10%;
+}
+
+.current-date-btn {
+    font-size: 1.5rem;
+    font-weight: 1000;
+    color: #6c6c6c;
+}
+
+#current-date-text {
+    font-size: 2.5rem;
+    margin-right: 0.4rem;
+}
+
+#calendar-day-container {
+    font-size: 1.2rem;
+    margin-top: 2.4rem;
+}
+
+.calendar-num {
+    padding: 1.2rem 0;
+}
+
+#calendar-check {
+    color: red;
+    font-weight: 800;
+    border-radius: 10%;
+    text-decoration: 3px underline;
+}
+
+.calendar-num-gray {
+    color: #b0aaa0;
+}
+
+.to-do-check {
+    color: #d37517;
+}
+
+#current-date-input {
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    opacity: 0;
+}
+
+#to-do-component {
+    width: 60%;
+    height: 100%;
+}
+
+.to-do-text {
+    outline: none;
+}
+
+#to-do-date-container {
+    font-weight: 500;
+    border-bottom: 1px solid #6c6c6c;
+    flex-shrink: 0;
+}
+
+#to-do-main-container {
+    overflow-x: hidden;
+    overflow-y: auto;
+    flex: 1;
+}
+
+#to-do-title {
+    font-size: 1.7rem;
+}
+
+#to-do-date-text {
+    font-size: 0.9rem;
+    font-style: oblique;
+}
+
+.to-do-list {
+    margin-bottom: 0.5rem;
+}
+
+.to-do-check {
+    accent-color: black;
+    width: 5%;
+}
+
+.to-do-text {
+    width: 90%;
+    height: 100%;
+    font-size: 1rem;
+}
+
+.to-do-move-btn {
+    width: 5%;
+    height: 100%;
+    fill: #6c6c6c;
+}
+
+#to-do-btn-container {
+    width: 35%;
+}
+
+.to-do-btn-component {
+    margin-top: 5%;
+    height: 10%;
+    align-items: center;
+}
+
+.to-do-btn {
+    margin-left: 5%;
+    width: 20%;
+    height: 100%;
+}
+
+.to-do-btn-text {
+    font-size: 1.1rem;
+    margin-left: 5%;
+}
+
+.none {
+    display: none !important;
+}
+
+#to-do-menu-list {
+    width: fit-content;
+    height: fit-content;
+    background-color: white;
+}
+
+.to-do-menu {
+    padding: 0.3rem 0;
+}
+
+.to-do-menu:hover {
+    background-color: wheat;
+    font-weight: 500;
+}
